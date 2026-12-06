@@ -1,5 +1,5 @@
 # Local versions of files that shouldn't be committed
 *.local.*
 
-# folders that shouldn't be committed
+# folder(s) that shouldn't be committed
 gitignore-this-folder/
