@@ -18,9 +18,9 @@ WHERE
   OR
   cst_marital_status != TRIM(cst_marital_status)
 
-  -- Data standardization and consistency
-  SELECT DISTINCT cst_marital_status
-  FROM bronze.crm_cust_info
+-- Data standardization and consistency
+SELECT DISTINCT cst_marital_status
+FROM bronze.crm_cust_info
 
-  SELECT DISTINCT cst_gndr
-  FROM bronze.crm_cust_info
+SELECT DISTINCT cst_gndr
+FROM bronze.crm_cust_info
