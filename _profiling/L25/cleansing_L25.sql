@@ -5,6 +5,17 @@
 --	- SDW-5: Different decimal places (Open)
 -- The above are current as of 2026-12-08.
 -------------------------------------------------------------
+INSERT INTO silver.crm_prd_info (
+	prd_id,
+	cat_id,
+	prd_key,
+	prd_nm,
+	prd_cost,
+	prd_line,
+	prd_start_dt,
+	prd_end_dt
+)
+
 SELECT 
 	prd_id
 	--,prd_key [Commented-out since column name is duplicated below.]
