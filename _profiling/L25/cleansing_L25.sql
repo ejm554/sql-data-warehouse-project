@@ -3,10 +3,11 @@
 --  - SDW-3: Missing product category record (Open)
 --	- SDW-4: prd_key used twice in query in L25 (Closed)
 --	- SDW-5: Different decimal places (Open)
+-- The above are current as of 2026-12-08.
 -------------------------------------------------------------
 SELECT 
 	prd_id
-	--,prd_key [Commented out since column name is duplicated below.]
+	--,prd_key [Commented-out since column name is duplicated below.]
 	,REPLACE(SUBSTRING(prd_key, 1, 5), '-', '_') AS cat_id
 	,SUBSTRING(prd_key, 7, LEN(prd_key)) AS prd_key
 	,prd_nm
