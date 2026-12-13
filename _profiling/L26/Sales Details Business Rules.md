@@ -37,7 +37,7 @@ These business rules define valid sales, quantity and price data, and how to rep
 | ID | Business rule | Example |
 |---|---|---|
 | BR-03 | A negative Price must be changed to a positive Price of the same amount. | -21 becomes 21 |
-| BR-04 | A `NULL` Price must be calculated as Sales ÷ Quantity. | Sales 10, Quantity 2 gives Price 5 |
+| BR-04 | A Price that is zero or `NULL` must be calculated as Sales ÷ Quantity. | Sales 10, Quantity 2 gives Price 5 |
 | BR-05 | A Sales value that is invalid or breaks BR-01 must be calculated as Quantity × positive Price. | Sales 40, Quantity 1, Price 2 gives Sales 2 |
 
 ## Assumptions
@@ -48,9 +48,9 @@ The business rules above are complete only if these assumptions are true.
 |---|---|---|
 | A-01 | A negative Price is a sign error, not a return or credit. | BR-03 would overstate sales. |
 | A-02 | Quantity is always valid in the source data. | A repair rule for Quantity would be needed. |
-| A-03 | Price is never zero in the source data. | A rule for zero Price would be needed. |
-| A-04 | When Price is negative or `NULL`, Sales is correct. For a negative Price, Sales equals Quantity × the positive Price. | Price or Sales could not be repaired reliably. |
-| A-05 | When Price is `NULL`, Sales divides evenly by Quantity. | A rounding rule would be needed. |
+| A-03 | Price is never zero in the source data. | The cleanse query would set Sales to zero. |
+| A-04 | When Price is negative, zero or `NULL`, Sales is correct. For a negative Price, Sales equals Quantity × the positive Price. | Price or Sales could not be repaired reliably. |
+| A-05 | When Price is zero or `NULL`, Sales divides evenly by Quantity. | A rounding rule would be needed. |
 
 ## Acceptance criteria
 
