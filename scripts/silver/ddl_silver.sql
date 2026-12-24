@@ -45,9 +45,9 @@ sls_cust_id INT,
 sls_order_dt DATE,
 sls_ship_dt DATE,
 sls_due_dt DATE,
-sls_sales INT,
+sls_unit_price INT, -- Bronze name: sls_price
 sls_quantity INT,
-sls_price INT,
+sls_sales_amount INT, -- Bronze name: sls_sales
 dwh_create_date DATETIME2 DEFAULT GETDATE()
 )
 
